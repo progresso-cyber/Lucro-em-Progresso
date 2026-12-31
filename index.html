@@ -36,7 +36,20 @@
   .pesquisa input::placeholder { color: #9a9a9a; }
   .limpar-busca { display: none; background: #00e676; color: #04150b; border: 0;
     border-radius: 999px; padding: 8px 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-  nav.abas { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 16px; }
+  .ferramentas { display: flex; gap: 10px 18px; justify-content: center; flex-wrap: wrap;
+    align-items: center; max-width: 1100px; margin: 0 auto; padding: 16px 16px 4px; }
+  .botao-filtros { background: #141414; color: #fff; border: 1px solid #00e676;
+    border-radius: 999px; padding: 9px 18px; font-size: .95rem; font-weight: 700; cursor: pointer; }
+  .botao-filtros.com-filtro { background: #00e676; color: #04150b; }
+  .painel-filtros { display: none; max-width: 1100px; margin: 10px auto 2px;
+    background: #101010; border: 1px solid #00e67655; border-radius: 14px; padding: 6px 16px 16px; }
+  .painel-filtros.aberto { display: block; }
+  .painel-filtros h3 { color: #9a9a9a; font-size: .9rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .5px; margin: 14px 0 2px; }
+  .limpar-filtros { display: block; margin: 16px auto 0; background: transparent; color: #00e676;
+    border: 1px solid #00e676; border-radius: 999px; padding: 9px 18px;
+    font-size: .92rem; font-weight: 700; cursor: pointer; }
+  nav.abas { display: flex; gap: 8px; justify-content: flex-start; flex-wrap: wrap; padding: 8px 0 2px; }
   .aba { background: #141414; color: #fff; border: 1px solid #00e67655; border-radius: 999px;
     padding: 9px 16px; font-size: .95rem; cursor: pointer; }
   .aba.ativa { background: #00e676; color: #04150b; font-weight: 700; }
@@ -53,9 +66,8 @@
   .etiquetas { display: flex; gap: 6px; flex-wrap: wrap; }
   .categoria-etiqueta { background: #1c1c1c; color: #cfcfcf; border: 1px solid #333;
     border-radius: 6px; padding: 2px 8px; font-size: .8rem; }
-  .categorias { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
-    padding: 2px 16px 6px; align-items: center; }
-  .categorias > span { color: #9a9a9a; font-size: .9rem; }
+  .categorias { display: flex; gap: 8px; justify-content: flex-start; flex-wrap: wrap;
+    padding: 8px 0 2px; align-items: center; }
   .categoria { background: #141414; color: #fff; border: 1px solid #00e67655;
     border-radius: 999px; padding: 7px 14px; font-size: .9rem; cursor: pointer; }
   .categoria.ativa { background: #00e676; color: #04150b; font-weight: 700; }
@@ -81,7 +93,7 @@
     color: #04150b; border: 0; border-radius: 999px; padding: 10px 18px;
     font-weight: 700; cursor: pointer; }
   .ordenar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
-    padding: 0 16px 4px; align-items: center; }
+    align-items: center; }
   .ordenar span { color: #9a9a9a; font-size: .9rem; }
   .ordem { background: #141414; color: #fff; border: 1px solid #00e67655; border-radius: 999px;
     padding: 7px 14px; font-size: .9rem; cursor: pointer; }
@@ -132,6 +144,40 @@
     <button type="button" class="limpar-busca" id="limpar-busca">Limpar ✕</button>
   </div>
 </section>
+<div class="ferramentas">
+  <div class="ordenar">
+    <span>Ordenar:</span>
+    <button type="button" class="ordem ativa" data-ordem="recentes">Mais recentes</button>
+    <button type="button" class="ordem" data-ordem="desconto">Maior desconto</button>
+    <button type="button" class="ordem" data-ordem="preco">Menor preço</button>
+  </div>
+  <button type="button" class="botao-filtros" id="botao-filtros" aria-expanded="false" aria-controls="painel-filtros">⚙️ Filtros ▾</button>
+</div>
+<section class="painel-filtros" id="painel-filtros" aria-label="Filtros da vitrine">
+  <h3>Loja</h3>
+  <nav class="abas">
+      <button class="aba ativa" data-filtro="Todas">Todas</button>
+      <button class="aba" data-filtro="Shopee">Shopee</button>
+      <button class="aba" data-filtro="Mercado Livre">Mercado Livre</button>
+      <button class="aba" data-filtro="Amazon">Amazon</button>
+      <button class="aba" data-filtro="Shein">Shein</button>
+      <button class="aba" data-filtro="❤️ Meus favoritos">❤️ Meus favoritos</button>
+  </nav>
+  <h3>Categoria</h3>
+  <div class="categorias">
+      <button type="button" class="categoria ativa" data-categoria="todas">Todas as categorias (71)</button>
+      <button type="button" class="categoria" data-categoria="celulares">📱 Celulares (4)</button>
+      <button type="button" class="categoria" data-categoria="eletronicos">🎧 Eletrônicos (5)</button>
+      <button type="button" class="categoria" data-categoria="eletrodomesticos">🏠 Eletrodomésticos (2)</button>
+      <button type="button" class="categoria" data-categoria="moveis-casa">🛋️ Móveis e Casa (11)</button>
+      <button type="button" class="categoria" data-categoria="roupas">👕 Roupas e Acessórios (11)</button>
+      <button type="button" class="categoria" data-categoria="beleza">💄 Beleza (9)</button>
+      <button type="button" class="categoria" data-categoria="esporte">⚽ Esporte e Lazer (16)</button>
+      <button type="button" class="categoria" data-categoria="infantil">👶 Infantil (4)</button>
+      <button type="button" class="categoria" data-categoria="outros">📦 Outros (9)</button>
+  </div>
+  <button type="button" class="limpar-filtros" id="limpar-filtros">Limpar filtros</button>
+</section>
 <section class="destaque" id="destaque">
     <div class="destaque-selo">🔥 OFERTA DE HOJE · 84% OFF</div>
     <div class="destaque-corpo">
@@ -148,33 +194,6 @@
       </div>
     </div>
   </section>
-<nav class="abas">
-      <button class="aba ativa" data-filtro="Todas">Todas</button>
-      <button class="aba" data-filtro="Shopee">Shopee</button>
-      <button class="aba" data-filtro="Mercado Livre">Mercado Livre</button>
-      <button class="aba" data-filtro="Amazon">Amazon</button>
-      <button class="aba" data-filtro="Shein">Shein</button>
-      <button class="aba" data-filtro="❤️ Meus favoritos">❤️ Meus favoritos</button>
-</nav>
-<div class="categorias">
-  <span>Categoria:</span>
-      <button type="button" class="categoria ativa" data-categoria="todas">Todas as categorias (71)</button>
-      <button type="button" class="categoria" data-categoria="celulares">📱 Celulares (4)</button>
-      <button type="button" class="categoria" data-categoria="eletronicos">🎧 Eletrônicos (5)</button>
-      <button type="button" class="categoria" data-categoria="eletrodomesticos">🏠 Eletrodomésticos (2)</button>
-      <button type="button" class="categoria" data-categoria="moveis-casa">🛋️ Móveis e Casa (11)</button>
-      <button type="button" class="categoria" data-categoria="roupas">👕 Roupas e Acessórios (11)</button>
-      <button type="button" class="categoria" data-categoria="beleza">💄 Beleza (9)</button>
-      <button type="button" class="categoria" data-categoria="esporte">⚽ Esporte e Lazer (16)</button>
-      <button type="button" class="categoria" data-categoria="infantil">👶 Infantil (4)</button>
-      <button type="button" class="categoria" data-categoria="outros">📦 Outros (9)</button>
-</div>
-<div class="ordenar">
-  <span>Ordenar:</span>
-  <button type="button" class="ordem ativa" data-ordem="recentes">Mais recentes</button>
-  <button type="button" class="ordem" data-ordem="desconto">Maior desconto</button>
-  <button type="button" class="ordem" data-ordem="preco">Menor preço</button>
-</div>
 <p class="contador" id="contador"></p>
 <main id="vitrine">
     <article class="card" data-loja="Shopee" data-categoria="roupas" data-categoria-rotulo="👕 Roupas e Acessórios" data-link="https://s.shopee.com.br/1W1xwIa1XF" data-nome="Jaqueta Corta Vento Impermeável Estilo Motociclista – proteção contra chuva e vento, capuz removivel" data-preco="163.16" data-desconto="0" data-ordem="0" data-preco-texto="R$ 163,16" data-imagem="https://cf.shopee.com.br/file/br-11134207-820m4-mn2xps8umi9wf8" data-data="2026-12-31T19:13:14.234Z" data-expira="2027-01-30T19:13:14.234Z">
@@ -1178,7 +1197,7 @@
 <footer>
   <p>🔗 Links de afiliado: posso receber comissão pelas compras, sem custo extra para você. Confira o preço final no anúncio — preços e disponibilidade podem mudar.</p>
   <p>⏳ As ofertas ficam 30 dias na vitrine. Favoritou? Ela fica guardada em “❤️ Meus favoritos” mesmo depois de sair da lista geral.</p>
-  <p>Atualizado em 31/12/2026, 16:27:25 · LUCRO EM PROGRESSO 📈</p>
+  <p>Atualizado em 31/12/2026, 16:28:40 · LUCRO EM PROGRESSO 📈</p>
 </footer>
 <button type="button" class="voltar-topo" id="voltar-topo" aria-label="Voltar ao topo">↑</button>
 <script>
@@ -1342,6 +1361,27 @@
       : '🤍 Favoritar / Comprar depois';
   }
 
+  // Resumo no botão único: "⚙️ Filtros" sem filtro ativo, ou
+  // "⚙️ Filtros: Shopee · 💄 Beleza" mostrando o que está valendo.
+  function atualizarBotaoFiltros() {
+    var botao = document.getElementById('botao-filtros');
+    if (!botao) return;
+    var partes = [];
+    if (filtroAtual !== 'Todas') partes.push(filtroAtual);
+    if (categoriaAtual !== 'todas') {
+      var chip = document.querySelector(
+        '.categoria[data-categoria="' + escaparSeletor(categoriaAtual) + '"]');
+      // Tira a quantidade do fim do rótulo ("💄 Beleza (3)" -> "💄 Beleza").
+      partes.push(chip ? chip.textContent.replace(/\s*\(\d+\)\s*$/, '') : categoriaAtual);
+    }
+    var painel = document.getElementById('painel-filtros');
+    var aberto = !!(painel && painel.classList.contains('aberto'));
+    botao.textContent = '⚙️ Filtros' +
+      (partes.length ? ': ' + partes.join(' · ') : '') + (aberto ? ' ▴' : ' ▾');
+    botao.classList.toggle('com-filtro', partes.length > 0);
+    botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+  }
+
   function aplicarFiltro() {
     var visiveis = 0;
     document.querySelectorAll('.card').forEach(function (card) {
@@ -1400,6 +1440,7 @@
       destaque.style.display =
         (filtroAtual === 'Todas' && categoriaAtual === 'todas' && !termoBusca) ? '' : 'none';
     }
+    atualizarBotaoFiltros();
   }
 
   function ordenarCards() {
@@ -1525,6 +1566,26 @@
   if (botaoLimparCategoria) {
     botaoLimparCategoria.addEventListener('click', function () {
       selecionarCategoria('todas');
+    });
+  }
+
+  // Painel único de filtros: fechado por padrão, abre/fecha no botão.
+  var botaoFiltros = document.getElementById('botao-filtros');
+  var painelFiltros = document.getElementById('painel-filtros');
+  if (botaoFiltros && painelFiltros) {
+    botaoFiltros.addEventListener('click', function () {
+      painelFiltros.classList.toggle('aberto');
+      atualizarBotaoFiltros();
+    });
+  }
+  var botaoLimparFiltros = document.getElementById('limpar-filtros');
+  if (botaoLimparFiltros) {
+    botaoLimparFiltros.addEventListener('click', function () {
+      filtroAtual = 'Todas';
+      document.querySelectorAll('.aba').forEach(function (a) {
+        a.classList.toggle('ativa', a.getAttribute('data-filtro') === 'Todas');
+      });
+      selecionarCategoria('todas'); // já chama aplicarFiltro()
     });
   }
 
