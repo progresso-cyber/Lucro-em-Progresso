@@ -41,6 +41,9 @@
   .botao-filtros { background: #141414; color: #fff; border: 1px solid #00e676;
     border-radius: 999px; padding: 9px 18px; font-size: .95rem; font-weight: 700; cursor: pointer; }
   .botao-filtros.com-filtro { background: #00e676; color: #04150b; }
+  .botao-favoritos-topo { background: #141414; color: #fff; border: 1px solid #00e676;
+    border-radius: 999px; padding: 9px 18px; font-size: .95rem; font-weight: 700; cursor: pointer; }
+  .botao-favoritos-topo.ativa { background: #00e676; color: #04150b; }
   .painel-filtros { display: none; max-width: 1100px; margin: 10px auto 2px;
     background: #101010; border: 1px solid #00e67655; border-radius: 14px; padding: 6px 16px 16px; }
   .painel-filtros.aberto { display: block; }
@@ -151,6 +154,7 @@
     <button type="button" class="ordem" data-ordem="desconto">Maior desconto</button>
     <button type="button" class="ordem" data-ordem="preco">Menor preço</button>
   </div>
+  <button type="button" class="botao-favoritos-topo" id="botao-favoritos-topo" aria-pressed="false">❤️ Meus favoritos</button>
   <button type="button" class="botao-filtros" id="botao-filtros" aria-expanded="false" aria-controls="painel-filtros">⚙️ Filtros ▾</button>
 </div>
 <section class="painel-filtros" id="painel-filtros" aria-label="Filtros da vitrine">
@@ -161,7 +165,6 @@
       <button class="aba" data-filtro="Mercado Livre">Mercado Livre</button>
       <button class="aba" data-filtro="Amazon">Amazon</button>
       <button class="aba" data-filtro="Shein">Shein</button>
-      <button class="aba" data-filtro="❤️ Meus favoritos">❤️ Meus favoritos</button>
   </nav>
   <h3>Categoria</h3>
   <div class="categorias">
@@ -1211,7 +1214,7 @@
 <footer>
   <p>🔗 Links de afiliado: posso receber comissão pelas compras, sem custo extra para você. Confira o preço final no anúncio — preços e disponibilidade podem mudar.</p>
   <p>⏳ As ofertas ficam 30 dias na vitrine. Favoritou? Ela fica guardada em “❤️ Meus favoritos” mesmo depois de sair da lista geral.</p>
-  <p>Atualizado em 31/12/2026, 16:29:37 · LUCRO EM PROGRESSO 📈</p>
+  <p>Atualizado em 31/12/2026, 16:39:02 · LUCRO EM PROGRESSO 📈</p>
 </footer>
 <button type="button" class="voltar-topo" id="voltar-topo" aria-label="Voltar ao topo">↑</button>
 <script>
@@ -1381,7 +1384,8 @@
     var botao = document.getElementById('botao-filtros');
     if (!botao) return;
     var partes = [];
-    if (filtroAtual !== 'Todas') partes.push(filtroAtual);
+    // Favoritos fica fora do painel: não entra no resumo dos Filtros.
+    if (filtroAtual !== 'Todas' && filtroAtual !== ABA_FAVORITOS) partes.push(filtroAtual);
     if (categoriaAtual !== 'todas') {
       var chip = document.querySelector(
         '.categoria[data-categoria="' + escaparSeletor(categoriaAtual) + '"]');
@@ -1394,6 +1398,18 @@
       (partes.length ? ': ' + partes.join(' · ') : '') + (aberto ? ' ▴' : ' ▾');
     botao.classList.toggle('com-filtro', partes.length > 0);
     botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+  }
+
+  // Botão do topo: mostra a quantidade de favoritos e fica verde
+  // enquanto a visão de favoritos está ativa.
+  function atualizarBotaoFavoritosTopo() {
+    var botao = document.getElementById('botao-favoritos-topo');
+    if (!botao) return;
+    var quantidade = lerFavoritos().length;
+    botao.textContent = '❤️ Meus favoritos' + (quantidade ? ' (' + quantidade + ')' : '');
+    var ativa = filtroAtual === ABA_FAVORITOS;
+    botao.classList.toggle('ativa', ativa);
+    botao.setAttribute('aria-pressed', ativa ? 'true' : 'false');
   }
 
   function aplicarFiltro() {
@@ -1455,6 +1471,7 @@
         (filtroAtual === 'Todas' && categoriaAtual === 'todas' && !termoBusca) ? '' : 'none';
     }
     atualizarBotaoFiltros();
+    atualizarBotaoFavoritosTopo();
   }
 
   function ordenarCards() {
@@ -1563,6 +1580,22 @@
       aplicarFiltro();
     });
   });
+
+  // "❤️ Meus favoritos" no topo, fora dos Filtros: tocar ativa a
+  // visão de favoritos (inclusive expirados guardados); tocar de
+  // novo volta para Todas. Um estado só, sem duplicar no painel.
+  var botaoFavoritosTopo = document.getElementById('botao-favoritos-topo');
+  if (botaoFavoritosTopo) {
+    botaoFavoritosTopo.addEventListener('click', function () {
+      var ativar = filtroAtual !== ABA_FAVORITOS;
+      filtroAtual = ativar ? ABA_FAVORITOS : 'Todas';
+      document.querySelectorAll('.aba').forEach(function (a) {
+        a.classList.toggle('ativa',
+          !ativar && a.getAttribute('data-filtro') === 'Todas');
+      });
+      aplicarFiltro();
+    });
+  }
 
   function selecionarCategoria(id) {
     categoriaAtual = id;
