@@ -123,8 +123,8 @@
   .favoritar.favoritado { background: #00e67622; border-color: #00e676; color: #00e676;
     font-weight: 700; }
   .vazio { grid-column: 1 / -1; text-align: center; color: #cfcfcf; padding: 40px 0; }
-  .vazio-favoritos, .vazio-busca, .vazio-categoria { display: none; }
-  .vazio-busca button, .vazio-categoria button { display: block; margin: 14px auto 0; background: #00e676;
+  .vazio-favoritos, .vazio-busca, .vazio-categoria, .vazio-ultimos { display: none; }
+  .vazio-busca button, .vazio-categoria button, .vazio-ultimos button { display: block; margin: 14px auto 0; background: #00e676;
     color: #04150b; border: 0; border-radius: 999px; padding: 10px 18px;
     font-weight: 700; cursor: pointer; }
   .ordenar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
@@ -375,7 +375,7 @@
   <h2>🧠 INTELIGÊNCIA DE <span class="verde">OFERTAS</span></h2>
   <div class="atalhos">
     <button type="button" class="atalho" data-atalho="precos"><span class="atalho-icone">📉</span><strong>Melhores preços</strong><span class="desc">Produtos com preços competitivos.</span></button>
-    <button type="button" class="atalho" data-atalho="destaque"><span class="atalho-icone">🔥</span><strong>Em destaque</strong><span class="desc">Oportunidades relevantes.</span></button>
+    <button type="button" class="atalho" data-atalho="ultimos"><span class="atalho-icone">⏳</span><strong>Últimos dias em oferta</strong><span class="desc">Antes que saiam da vitrine.</span></button>
     <button type="button" class="atalho" data-atalho="achados"><span class="atalho-icone">💎</span><strong>Achados especiais</strong><span class="desc">Bom custo-benefício.</span></button>
     <button type="button" class="atalho" data-atalho="recentes"><span class="atalho-icone">🕐</span><strong>Recém-chegadas</strong><span class="desc">Novidades da vitrine.</span></button>
   </div>
@@ -1523,6 +1523,7 @@
     <p class="vazio vazio-favoritos" id="vazio-favoritos">Você ainda não favoritou nenhuma oferta. Toque no 🤍 nos produtos que quiser guardar aqui para comprar depois. ❤️</p>
     <p class="vazio vazio-busca" id="vazio-busca"><span id="vazio-busca-texto"></span><button type="button" id="limpar-busca-vazio">Limpar a pesquisa</button></p>
     <p class="vazio vazio-categoria" id="vazio-categoria">Nenhuma oferta com os filtros atuais. Limpe os filtros para ver tudo de novo. 📈<button type="button" id="limpar-categoria-vazio">Limpar filtros</button></p>
+    <p class="vazio vazio-ultimos" id="vazio-ultimos">⏳ Nenhuma oferta saindo por enquanto — volte depois. As ofertas ficam 30 dias na vitrine e aparecem aqui na última semana. 📈<button type="button" id="limpar-ultimos-vazio">Ver todas as ofertas</button></p>
 </main>
 <section class="vistos" id="vistos">
   <h2>👀 Vistos recentemente</h2>
@@ -1543,7 +1544,7 @@
   </nav>
   <p>🔗 Links de afiliado: posso receber comissão pelas compras, sem custo extra para você. Confira o preço final no anúncio — preços e disponibilidade podem mudar.</p>
   <p>⏳ As ofertas ficam 30 dias na vitrine. Favoritou? Ela fica guardada em “❤️ Meus favoritos” mesmo depois de sair da lista geral.</p>
-  <p>Atualizado em 31/12/2026, 17:43:13 · LUCRO EM PROGRESSO 📈</p>
+  <p>Atualizado em 31/12/2026, 17:49:24 · LUCRO EM PROGRESSO 📈</p>
 </footer>
 <div class="modal-fundo" id="detalhe-fundo" role="dialog" aria-modal="true" aria-label="Detalhes do produto">
   <div class="modal" id="detalhe"></div>
@@ -1797,6 +1798,19 @@
     if (navInicio) navInicio.classList.toggle('ativa', !ativa);
   }
 
+  // Dias de calendário até a oferta sair da vitrine (0 = sai hoje).
+  // null quando não há data de saída válida (não expira).
+  function diasRestantesCard(card) {
+    var expiraTexto = card.getAttribute('data-expira');
+    if (!expiraTexto) return null;
+    var expira = new Date(expiraTexto);
+    if (isNaN(expira.getTime())) return null;
+    var agora = new Date();
+    var inicioHoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+    return Math.round((new Date(expira.getFullYear(), expira.getMonth(), expira.getDate()) -
+      inicioHoje) / 86400000);
+  }
+
   function aplicarFiltro() {
     var visiveis = 0;
     document.querySelectorAll('.card').forEach(function (card) {
@@ -1823,6 +1837,13 @@
       // (critério honesto, sem avaliação inventada).
       if (mostrar && atalhoAtual === 'achados') {
         mostrar = pontuacaoAchado(card) >= 55;
+      }
+      // Últimos dias em oferta: só quem sai da vitrine em 7 dias ou
+      // menos (mesma regra do aviso ⏳ no card). Sem data de saída
+      // ou já expirada, não entra — nada de urgência inventada.
+      if (mostrar && atalhoAtual === 'ultimos') {
+        var diasRestantes = diasRestantesCard(card);
+        mostrar = diasRestantes !== null && diasRestantes >= 0 && diasRestantes <= 7;
       }
       // A pesquisa vale dentro da aba e da categoria selecionadas,
       // e encontra por nome do produto OU nome da categoria.
@@ -1853,7 +1874,15 @@
     if (vazioCategoria) {
       vazioCategoria.style.display =
         ((categoriaAtual !== 'todas' || faixaRotulo || atalhoAtual === 'achados') &&
+         atalhoAtual !== 'ultimos' &&
          !termoBusca && visiveis === 0 &&
+         filtroAtual !== ABA_FAVORITOS) ? 'block' : 'none';
+    }
+    // Vazio honesto dos últimos dias: nenhuma oferta na reta final.
+    var vazioUltimos = document.getElementById('vazio-ultimos');
+    if (vazioUltimos) {
+      vazioUltimos.style.display =
+        (atalhoAtual === 'ultimos' && !termoBusca && visiveis === 0 &&
          filtroAtual !== ABA_FAVORITOS) ? 'block' : 'none';
     }
     var limpar = document.getElementById('limpar-busca');
@@ -1897,6 +1926,15 @@
       if (ordemAtual === 'achados') {
         var pa = pontuacaoAchado(a) - pontuacaoAchado(b);
         return pa !== 0 ? -pa : ordemA - ordemB;
+      }
+      if (ordemAtual === 'ultimos') {
+        // Quem sai primeiro vem primeiro; sem data de saída, pro fim.
+        var diasA = diasRestantesCard(a);
+        var diasB = diasRestantesCard(b);
+        if (diasA === null && diasB === null) return ordemA - ordemB;
+        if (diasA === null) return 1;
+        if (diasB === null) return -1;
+        return diasA !== diasB ? diasA - diasB : ordemA - ordemB;
       }
       if (ordemAtual === 'desconto') {
         var d = (Number(b.getAttribute('data-desconto')) || 0) -
@@ -2073,6 +2111,15 @@
       selecionarCategoria('todas');
     });
   }
+  var botaoLimparUltimos = document.getElementById('limpar-ultimos-vazio');
+  if (botaoLimparUltimos) {
+    botaoLimparUltimos.addEventListener('click', function () {
+      atalhoAtual = '';
+      document.querySelectorAll('.atalho').forEach(function (a) { a.classList.remove('ativa'); });
+      selecionarOrdem('recentes');
+      aplicarFiltro();
+    });
+  }
 
   // Painel único de filtros: fechado por padrão, abre/fecha no botão.
   var botaoFiltros = document.getElementById('botao-filtros');
@@ -2229,7 +2276,7 @@
       });
       selecionarOrdem(desligar || atalho === 'recentes' ? 'recentes'
         : atalho === 'precos' ? 'preco'
-        : atalho === 'destaque' ? 'desconto' : 'achados');
+        : atalho === 'ultimos' ? 'ultimos' : 'achados');
       aplicarFiltro();
       var vitrine = document.getElementById('vitrine');
       if (vitrine) vitrine.scrollIntoView({ behavior: 'smooth', block: 'start' });
