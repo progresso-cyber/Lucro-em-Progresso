@@ -33,6 +33,12 @@
     font-weight: 700; text-decoration: none; padding: 12px 20px; border-radius: 999px; }
   .topo-fixo { position: sticky; top: 0; z-index: 40; background: rgba(5,5,5,.95);
     backdrop-filter: blur(8px); border-bottom: 1px solid #00e67633; padding-bottom: 10px; }
+  /* Ao rolar, o topo encolhe: some a linha de ordenação e ficam só
+     pesquisa + ❤️ Meus favoritos + ⚙️ Filtros. Voltou ao topo, volta tudo. */
+  .topo-fixo.rolando { padding-bottom: 6px; }
+  .topo-fixo.rolando .pesquisa { padding-top: 8px; }
+  .topo-fixo.rolando .ferramentas { padding-top: 6px; }
+  .topo-fixo.rolando .ordenar { display: none; }
   .pesquisa { max-width: 1100px; margin: 0 auto; padding: 14px 16px 2px; }
   .pesquisa-caixa { display: flex; align-items: center; gap: 8px; background: #141414;
     border: 1px solid #00e67655; border-radius: 999px; padding: 6px 8px 6px 18px; }
@@ -97,8 +103,16 @@
     background: #ffb74d18; border: 1px solid #ffb74d55; border-radius: 8px; padding: 8px 10px; }
   .preco-favoritado { color: #cfcfcf; font-size: .92rem; }
   .preco-favoritado strong { color: #fff; }
-  .botao { text-align: center; background: #00e676; color: #04150b;
+  .botao { text-align: center; background: #00e676; color: #04150b; white-space: nowrap;
     font-weight: 800; text-decoration: none; padding: 11px 6px; border-radius: 10px; font-size: .9rem; }
+  /* Grade de 2 colunas: ❤️/📤 sobre a foto (canto superior direito,
+     toque de 42px) e "VER OFERTA" em largura total, numa linha só. */
+  .card { position: relative; }
+  .card .icone { position: absolute; right: 8px; width: 42px; height: 42px; padding: 0;
+    background: rgba(10,10,10,.82); backdrop-filter: blur(4px); z-index: 2; }
+  .card .favoritar { top: 8px; }
+  .card .compartilhar { top: 58px; }
+  .card .acoes .botao { flex: 1; }
   .acoes { margin-top: auto; }
   .icone { flex: 0 0 42px; background: #1c1c1c; color: #fff; border: 1px solid #00e67655;
     border-radius: 10px; padding: 10px 0; font-size: 1.05rem; cursor: pointer; }
@@ -123,13 +137,14 @@
   .destaque-grade { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 6px; }
   .destaque-grade::-webkit-scrollbar { display: none; }
-  .destaque-card { flex: 0 0 82%; scroll-snap-align: start; background: #101010;
+  .destaque-card { flex: 0 0 78%; scroll-snap-align: start; background: #101010;
     border: 2px solid #00e676; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
     box-shadow: 0 0 22px rgba(0,230,118,.25); }
-  .destaque-card img { width: 100%; height: 210px; object-fit: cover; background: #1a1a1a; display: block; }
-  .destaque-card .sem-foto { height: 210px; }
-  .destaque-card .preco strong { font-size: 1.55rem; }
-  @media (min-width: 640px) { .destaque-card { flex-basis: 32%; } }
+  .destaque-card img { width: 100%; height: 150px; object-fit: cover; background: #1a1a1a; display: block; }
+  .destaque-card .sem-foto { height: 150px; }
+  .destaque-card .preco strong { font-size: 1.4rem; }
+  @media (min-width: 640px) { .destaque-card { flex-basis: 32%; }
+    .destaque-card img, .destaque-card .sem-foto { height: 180px; } }
   .foto-caixa { position: relative; }
   .selo-novo { position: absolute; top: 10px; left: 10px; background: #00e676; color: #04150b;
     font-weight: 800; font-size: .8rem; letter-spacing: .5px; border-radius: 6px; padding: 3px 8px;
@@ -239,8 +254,8 @@
       <div class="corpo">
         <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🎧 Eletrônicos</span></div>
         <h2>LIGE Novo Smartwatch Relógio Inteligente De Chamadas Bluetooth Para Homens IP67 Esportivo À Prova D&#39;água Fitness</h2>
-        <p class="preco"><strong>R$ 162,90</strong> <span class="off">84% OFF</span><br><s>R$ 1018,12</s></p><p class="economia">Você economiza R$ 855,22</p>
-        <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+        <p class="preco"><strong>R$ 162,90</strong> <span class="off">84% OFF</span><br><s class="preco-antes">R$ 1018,12</s></p><p class="economia">Você economiza R$ 855,22</p>
+        
         <div class="acoes">
           <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
           <a class="botao" href="https://s.shopee.com.br/4VfZVoObRb" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -253,8 +268,8 @@
       <div class="corpo">
         <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">💄 Beleza</span></div>
         <h2>Attracione Men (Perfume Masculino com Feromônios Ativados)</h2>
-        <p class="preco"><strong>R$ 59,00</strong> <span class="off">80% OFF</span><br><s>R$ 295,00</s></p><p class="economia">Você economiza R$ 236,00</p>
-        <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+        <p class="preco"><strong>R$ 59,00</strong> <span class="off">80% OFF</span><br><s class="preco-antes">R$ 295,00</s></p><p class="economia">Você economiza R$ 236,00</p>
+        
         <div class="acoes">
           <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
           <a class="botao" href="https://s.shopee.com.br/1qeoKuYkrL" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -267,8 +282,8 @@
       <div class="corpo">
         <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👶 Infantil</span></div>
         <h2>kit 3 Camisola Amamentação Abre Fácil Gestante Pós Parto Saída Maternidade Confortável</h2>
-        <p class="preco"><strong>R$ 79,90</strong> <span class="off">60% OFF</span><br><s>R$ 199,75</s></p><p class="economia">Você economiza R$ 119,85</p>
-        <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+        <p class="preco"><strong>R$ 79,90</strong> <span class="off">60% OFF</span><br><s class="preco-antes">R$ 199,75</s></p><p class="economia">Você economiza R$ 119,85</p>
+        
         <div class="acoes">
           <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
           <a class="botao" href="https://s.shopee.com.br/1W1ufbUcWl" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -286,7 +301,7 @@
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Bola de Futebol Society Topper Ultra Colagem Dupla + Bomba</h2>
       <p class="preco"><strong>R$ 129,90</strong></p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/6VQayq4xEI" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -300,7 +315,7 @@
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📦 Outros</span></div>
       <h2>Discos de Corte Esmerilhadeira 4 1/2 Metal Inox 115x1,0x22,2mm Startools</h2>
       <p class="preco"><strong>R$ 33,90</strong></p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/9V4F6CUhlB" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -314,7 +329,7 @@
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👕 Roupas e Acessórios</span></div>
       <h2>Jaqueta Corta Vento Impermeável Estilo Motociclista – proteção contra chuva e vento, capuz removivel</h2>
       <p class="preco"><strong>R$ 163,16</strong></p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/1W1xwIa1XF" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -328,7 +343,7 @@
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👶 Infantil</span></div>
       <h2>Kit 2 Body Bebê Meu Primeiro Natal e Ano Novo Infantil</h2>
       <p class="preco"><strong>R$ 32,90</strong></p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/AUwjnkFFcR" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -341,8 +356,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">💄 Beleza</span></div>
       <h2>Maquininha Kemei Km-1990 Profissional Cortar Cabelo Aparador Máquina Corte Cabelo Barba Acabamento</h2>
-      <p class="preco"><strong>R$ 139,99</strong> <span class="off">22% OFF</span><br><s>R$ 179,47</s></p><p class="economia">Você economiza R$ 39,48</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 139,99</strong> <span class="off">22% OFF</span><br><s class="preco-antes">R$ 179,47</s></p><p class="economia">Você economiza R$ 39,48</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/4fyzi7Ny6e" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -355,8 +370,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Chinelo de Dedo Masculino Tira Tecido Leve Antiderrapante Praia Piscina John Oliver Wave Macio Confortável</h2>
-      <p class="preco"><strong>R$ 69,99</strong> <span class="off">12% OFF</span><br><s>R$ 79,53</s></p><p class="economia">Você economiza R$ 9,54</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 69,99</strong> <span class="off">12% OFF</span><br><s class="preco-antes">R$ 79,53</s></p><p class="economia">Você economiza R$ 9,54</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/4LM9JVPEmY" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -369,8 +384,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🎧 Eletrônicos</span></div>
       <h2>LIGE Novo Smartwatch Relógio Inteligente De Chamadas Bluetooth Para Homens IP67 Esportivo À Prova D&#39;água Fitness</h2>
-      <p class="preco"><strong>R$ 162,90</strong> <span class="off">84% OFF</span><br><s>R$ 1018,12</s></p><p class="economia">Você economiza R$ 855,22</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 162,90</strong> <span class="off">84% OFF</span><br><s class="preco-antes">R$ 1018,12</s></p><p class="economia">Você economiza R$ 855,22</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/4VfZVoObRb" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -383,8 +398,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">💄 Beleza</span></div>
       <h2>Kit 5 Perfumes Masculinos 100ml | Fragrâncias Variadas de Alta Fixação | Ideal para Present</h2>
-      <p class="preco"><strong>R$ 128,90</strong> <span class="off">14% OFF</span><br><s>R$ 149,88</s></p><p class="economia">Você economiza R$ 20,98</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 128,90</strong> <span class="off">14% OFF</span><br><s class="preco-antes">R$ 149,88</s></p><p class="economia">Você economiza R$ 20,98</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/3qPsiaR8nf" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -397,8 +412,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👕 Roupas e Acessórios</span></div>
       <h2>Moletom Canguru Premium Estampado BMW Carro Esportivo Blusa de Frio Confortável Inverno FRIO</h2>
-      <p class="preco"><strong>R$ 46,20</strong> <span class="off">16% OFF</span><br><s>R$ 55,00</s></p><p class="economia">Você economiza R$ 8,80</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 46,20</strong> <span class="off">16% OFF</span><br><s class="preco-antes">R$ 55,00</s></p><p class="economia">Você economiza R$ 8,80</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/30qlj3UJUQ" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -411,8 +426,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">💄 Beleza</span></div>
       <h2>Attracione Men (Perfume Masculino com Feromônios Ativados)</h2>
-      <p class="preco"><strong>R$ 59,00</strong> <span class="off">80% OFF</span><br><s>R$ 295,00</s></p><p class="economia">Você economiza R$ 236,00</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 59,00</strong> <span class="off">80% OFF</span><br><s class="preco-antes">R$ 295,00</s></p><p class="economia">Você economiza R$ 236,00</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/1qeoKuYkrL" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -425,8 +440,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">💄 Beleza</span></div>
       <h2>Máquina de Cortar Cabelo Dragão Aparador de Barba Masculino Sem Fio USB</h2>
-      <p class="preco"><strong>R$ 20,98</strong> <span class="off">58% OFF</span><br><s>R$ 49,95</s></p><p class="economia">Você economiza R$ 28,97</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 20,98</strong> <span class="off">58% OFF</span><br><s class="preco-antes">R$ 49,95</s></p><p class="economia">Você economiza R$ 28,97</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/1LiXjzaesC" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -439,8 +454,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👕 Roupas e Acessórios</span></div>
       <h2>Chinelo Asuna Super Confortável Nuvem Masculino Antiderrapante Nova Moda 2025</h2>
-      <p class="preco"><strong>R$ 51,90</strong> <span class="off">26% OFF</span><br><s>R$ 70,14</s></p><p class="economia">Você economiza R$ 18,24</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 51,90</strong> <span class="off">26% OFF</span><br><s class="preco-antes">R$ 70,14</s></p><p class="economia">Você economiza R$ 18,24</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/3g6SWHRm8c" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -453,8 +468,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📱 Celulares</span></div>
       <h2>{ORIGINAL} KIT Carregador Cabo E Fonte Tipo C Lightning XR,11,12,13,14 LACRADO lehmox</h2>
-      <p class="preco"><strong>R$ 59,98</strong> <span class="off">24% OFF</span><br><s>R$ 78,92</s></p><p class="economia">Você economiza R$ 18,94</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 59,98</strong> <span class="off">24% OFF</span><br><s class="preco-antes">R$ 78,92</s></p><p class="economia">Você economiza R$ 18,94</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/5AvGJ2M45n" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -467,8 +482,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Bicicleta elétrica dobrável NIUDA para adultos, ideal para viagens e deslocamentos diários.</h2>
-      <p class="preco"><strong>R$ 2199,99</strong> <span class="off">37% OFF</span><br><s>R$ 3492,05</s></p><p class="economia">Você economiza R$ 1292,06</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 2199,99</strong> <span class="off">37% OFF</span><br><s class="preco-antes">R$ 3492,05</s></p><p class="economia">Você economiza R$ 1292,06</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/7AgHm42Psc" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -481,8 +496,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📦 Outros</span></div>
       <h2>Kit Wella Invigo Nutri Enrich (3 Produtos) Original</h2>
-      <p class="preco"><strong>R$ 537,90</strong> <span class="off">13% OFF</span><br><s>R$ 618,28</s></p><p class="economia">Você economiza R$ 80,38</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 537,90</strong> <span class="off">13% OFF</span><br><s class="preco-antes">R$ 618,28</s></p><p class="economia">Você economiza R$ 80,38</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/5qAuFAX15T" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -495,8 +510,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📦 Outros</span></div>
       <h2>Caixa Térmica Cooler SUV 20 Litros Conservação de Bebidas 12h Termolar</h2>
-      <p class="preco"><strong>R$ 142,83</strong> <span class="off">15% OFF</span><br><s>R$ 168,04</s></p><p class="economia">Você economiza R$ 25,21</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 142,83</strong> <span class="off">15% OFF</span><br><s class="preco-antes">R$ 168,04</s></p><p class="economia">Você economiza R$ 25,21</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/70MrZl33Db" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -509,8 +524,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🎧 Eletrônicos</span></div>
       <h2>Tablet Pc Mil10 Android 13 256gb Memória 6gb Ram10 Polegadas Tablet Pc Milli  UNIFY</h2>
-      <p class="preco"><strong>R$ 838,41</strong> <span class="off">15% OFF</span><br><s>R$ 986,36</s></p><p class="economia">Você economiza R$ 147,95</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 838,41</strong> <span class="off">15% OFF</span><br><s class="preco-antes">R$ 986,36</s></p><p class="economia">Você economiza R$ 147,95</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/6L7AmX5aZH" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -524,7 +539,7 @@
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📦 Outros</span></div>
       <h2>Rede De Dormir Casal Artesanal Bucho De Boi Luxo Gigante 4,5m De Algodão Reforçada Envio Imediato</h2>
       <p class="preco"><strong>R$ 99,99</strong></p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/5VY3qYYHlN" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -538,7 +553,7 @@
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📦 Outros</span></div>
       <h2>CANECA MÁGICA DRAGON BALL GOKU - SUPER SAIYAJIN</h2>
       <p class="preco"><strong>R$ 49,99</strong></p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/6fk1EhTqOS" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -552,7 +567,7 @@
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👕 Roupas e Acessórios</span></div>
       <h2>Camisa Moto Uber 99 Pop Ifood Manga Longa Sublimada Gola Alta Ideal para Motoqueiros e Motoristas de Aplicativo</h2>
       <p class="preco"><strong>R$ 49,90</strong></p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/80FOlazFBt" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -566,7 +581,7 @@
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📱 Celulares</span></div>
       <h2>Chaveiro Mini Capa Capinha Jogo PS5 Grand Theft Auto GTA 6 Playstation 5</h2>
       <p class="preco"><strong>R$ 16,90</strong></p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/LpybHeZaR" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -579,8 +594,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🎧 Eletrônicos</span></div>
       <h2>Relógio Inteligente Para Homens Mulheres Esporte À Prova Dwaterproof Água Fitness Bluetooth Digital Smartwatch iOS Andro</h2>
-      <p class="preco"><strong>R$ 76,74</strong> <span class="off">4% OFF</span><br><s>R$ 79,94</s></p><p class="economia">Você economiza R$ 3,20</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 76,74</strong> <span class="off">4% OFF</span><br><s class="preco-antes">R$ 79,94</s></p><p class="economia">Você economiza R$ 3,20</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/6L7Aq5V74U" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -593,8 +608,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Bicicleta Aro 29 Cripto 24 Marchas Freios Disco e Suspensão Pneu Faixa Bege</h2>
-      <p class="preco"><strong>R$ 898,89</strong> <span class="off">18% OFF</span><br><s>R$ 1096,21</s></p><p class="economia">Você economiza R$ 197,32</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 898,89</strong> <span class="off">18% OFF</span><br><s class="preco-antes">R$ 1096,21</s></p><p class="economia">Você economiza R$ 197,32</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/7fcb7KO9Ih" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -608,7 +623,7 @@
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🛋️ Móveis e Casa</span></div>
       <h2>Cascata 400 Led&#39;s 10 Metros Fixo ou 8 Funções 110v/220v Decoração</h2>
       <p class="preco"><strong>R$ 99,99</strong></p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/907vhuo3o1" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -621,8 +636,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👶 Infantil</span></div>
       <h2>kit 3 Camisola Amamentação Abre Fácil Gestante Pós Parto Saída Maternidade Confortável</h2>
-      <p class="preco"><strong>R$ 79,90</strong> <span class="off">60% OFF</span><br><s>R$ 199,75</s></p><p class="economia">Você economiza R$ 119,85</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 79,90</strong> <span class="off">60% OFF</span><br><s class="preco-antes">R$ 199,75</s></p><p class="economia">Você economiza R$ 119,85</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/1W1ufbUcWl" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -635,8 +650,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Bicicleta Elétrica Branca 48V Dobrável 🚲 Urbana Leve | Transporte Diário | Trabalho</h2>
-      <p class="preco"><strong>R$ 2299,00</strong> <span class="off">41% OFF</span><br><s>R$ 3896,61</s></p><p class="economia">Você economiza R$ 1597,61</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 2299,00</strong> <span class="off">41% OFF</span><br><s class="preco-antes">R$ 3896,61</s></p><p class="economia">Você economiza R$ 1597,61</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/9KkottVL68" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -649,8 +664,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📦 Outros</span></div>
       <h2>Churrasqueira para Espetinho Profissional Grande 1 Metro Com Duas Grelhas Churrasqueira Reforçada</h2>
-      <p class="preco"><strong>R$ 1033,50</strong> <span class="off">35% OFF</span><br><s>R$ 1590,00</s></p><p class="economia">Você economiza R$ 556,50</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 1033,50</strong> <span class="off">35% OFF</span><br><s class="preco-antes">R$ 1590,00</s></p><p class="economia">Você economiza R$ 556,50</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/qmDsNX9sh" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -663,8 +678,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📦 Outros</span></div>
       <h2>Kit Churrasco 9 peças Personalizado Estojo Tábua Faca Garfo Nome Time Logo</h2>
-      <p class="preco"><strong>R$ 187,43</strong> <span class="off">25% OFF</span><br><s>R$ 249,91</s></p><p class="economia">Você economiza R$ 62,48</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 187,43</strong> <span class="off">25% OFF</span><br><s class="preco-antes">R$ 249,91</s></p><p class="economia">Você economiza R$ 62,48</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/5VY3XU1NuA" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -677,8 +692,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">💄 Beleza</span></div>
       <h2>Umidificador de Ar Grande Elétrico Difusor Aroma Óleo Essencial Perfume Névoa Maker Ultrassônico 2.5L 2.6L 2.7L 3.5L</h2>
-      <p class="preco"><strong>R$ 144,99</strong> <span class="off">52% OFF</span><br><s>R$ 302,06</s></p><p class="economia">Você economiza R$ 157,07</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 144,99</strong> <span class="off">52% OFF</span><br><s class="preco-antes">R$ 302,06</s></p><p class="economia">Você economiza R$ 157,07</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/1LiXNBznKK" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -691,8 +706,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📦 Outros</span></div>
       <h2>Fechadura Eletronica Digital Senha Biometria Cartao Preto ASUS</h2>
-      <p class="preco"><strong>R$ 295,00</strong> <span class="off">41% OFF</span><br><s>R$ 500,00</s></p><p class="economia">Você economiza R$ 205,00</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 295,00</strong> <span class="off">41% OFF</span><br><s class="preco-antes">R$ 500,00</s></p><p class="economia">Você economiza R$ 205,00</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/7fcYMz0Vrf" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -706,7 +721,7 @@
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Bola de Futebol Topper Campo Futsal Society Oficial + Bomba</h2>
       <p class="preco"><strong>R$ 108,81</strong></p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/5qAuBc7UaE" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -719,8 +734,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🛋️ Móveis e Casa</span></div>
       <h2>Caneca Xícara Personalizada Copo GTA 325ml | | Gamer | Presente para Fãs de Grand Theft Auto</h2>
-      <p class="preco"><strong>R$ 27,90</strong> <span class="off">7% OFF</span><br><s>R$ 30,00</s></p><p class="economia">Você economiza R$ 2,10</p>
-      <p class="expiracao">⏳ Sai da vitrine em 30 dias</p>
+      <p class="preco"><strong>R$ 27,90</strong> <span class="off">7% OFF</span><br><s class="preco-antes">R$ 30,00</s></p><p class="economia">Você economiza R$ 2,10</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/1qel4DTLqn" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -733,8 +748,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🛋️ Móveis e Casa</span></div>
       <h2>Copo Térmico Grande 1200ML Com Alça Com Canudo Em Metal Garrafa Em Aço Inoxidável</h2>
-      <p class="preco"><strong>R$ 52,99</strong> <span class="off">34% OFF</span><br><s>R$ 80,29</s></p><p class="economia">Você economiza R$ 27,30</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 52,99</strong> <span class="off">34% OFF</span><br><s class="preco-antes">R$ 80,29</s></p><p class="economia">Você economiza R$ 27,30</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/5LEdeFYv6K" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -747,8 +762,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👶 Infantil</span></div>
       <h2>Comedouro e Bebedouro Automático para Gatos e Cães Premium 1L Jelplast</h2>
-      <p class="preco"><strong>R$ 60,90</strong> <span class="off">6% OFF</span><br><s>R$ 64,79</s></p><p class="economia">Você economiza R$ 3,89</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 60,90</strong> <span class="off">6% OFF</span><br><s class="preco-antes">R$ 64,79</s></p><p class="economia">Você economiza R$ 3,89</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/8VBf6zpxoy" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -761,8 +776,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Bicicleta  Aro 29 GT Sprint MX7 24V index Freio Disco Alumínio Suspensão Aero MTB</h2>
-      <p class="preco"><strong>R$ 799,00</strong> <span class="off">38% OFF</span><br><s>R$ 1288,71</s></p><p class="economia">Você economiza R$ 489,71</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 799,00</strong> <span class="off">38% OFF</span><br><s class="preco-antes">R$ 1288,71</s></p><p class="economia">Você economiza R$ 489,71</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/60UK8OzTtD" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -775,8 +790,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Bicicleta EléTrica DobráVel Para Adultos 9Cavalo, Pedal Tripulado, Compras Ao Ar Livre, Viagem Bicicleta Scooter EléTric</h2>
-      <p class="preco"><strong>R$ 2269,88</strong> <span class="off">58% OFF</span><br><s>R$ 5404,48</s></p><p class="economia">Você economiza R$ 3134,60</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 2269,88</strong> <span class="off">58% OFF</span><br><s class="preco-antes">R$ 5404,48</s></p><p class="economia">Você economiza R$ 3134,60</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/9ARNixWzSJ" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -789,8 +804,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📦 Outros</span></div>
       <h2>Soprador Térmico 2000W Até 600°C 110V-220V Ar Quente 2 Estágios Temperatura SparkBr Profissional</h2>
-      <p class="preco"><strong>R$ 119,99</strong> <span class="off">14% OFF</span><br><s>R$ 139,52</s></p><p class="economia">Você economiza R$ 19,53</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 119,99</strong> <span class="off">14% OFF</span><br><s class="preco-antes">R$ 139,52</s></p><p class="economia">Você economiza R$ 19,53</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/8poVVboh90" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -803,8 +818,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🏠 Eletrodomésticos</span></div>
       <h2>Lavadora De Alta Pressão Vonder C/ Rodas, 1.600 lbf/pol² 1400w Super Potente - Original Vonder</h2>
-      <p class="preco"><strong>R$ 379,99</strong> <span class="off">37% OFF</span><br><s>R$ 603,16</s></p><p class="economia">Você economiza R$ 223,17</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 379,99</strong> <span class="off">37% OFF</span><br><s class="preco-antes">R$ 603,16</s></p><p class="economia">Você economiza R$ 223,17</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/9V4CIpm9n4" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -817,8 +832,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Bola de Futebol Topper  Campo Society Futsal Oficial Ultra Dupla Colagem</h2>
-      <p class="preco"><strong>R$ 79,03</strong> <span class="off">25% OFF</span><br><s>R$ 105,37</s></p><p class="economia">Você economiza R$ 26,34</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 79,03</strong> <span class="off">25% OFF</span><br><s class="preco-antes">R$ 105,37</s></p><p class="economia">Você economiza R$ 26,34</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/115e4gWWXg" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -831,8 +846,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📦 Outros</span></div>
       <h2>Placa Decorativa em MDF - Não Perturbe Gamer Jogando (20x30)</h2>
-      <p class="preco"><strong>R$ 13,90</strong> <span class="off">7% OFF</span><br><s>R$ 14,95</s></p><p class="economia">Você economiza R$ 1,05</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 13,90</strong> <span class="off">7% OFF</span><br><s class="preco-antes">R$ 14,95</s></p><p class="economia">Você economiza R$ 1,05</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/5AvEMAMAmQ" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -845,8 +860,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🛋️ Móveis e Casa</span></div>
       <h2>22M Cordão de Luz Solar LED Natal Estrela Floco de Neve Árvore Decoração para Jardim e Varanda</h2>
-      <p class="preco"><strong>R$ 79,00</strong> <span class="off">50% OFF</span><br><s>R$ 158,00</s></p><p class="economia">Você economiza R$ 79,00</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 79,00</strong> <span class="off">50% OFF</span><br><s class="preco-antes">R$ 158,00</s></p><p class="economia">Você economiza R$ 79,00</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/70MrdJSZiY" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -859,8 +874,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🛋️ Móveis e Casa</span></div>
       <h2>Roçadeira Aparador Cortador De Grama Elétrico Recarregável Com Rodas 2 Baterias de Lítio kit completo</h2>
-      <p class="preco"><strong>R$ 159,90</strong> <span class="off">47% OFF</span><br><s>R$ 301,70</s></p><p class="economia">Você economiza R$ 141,80</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 159,90</strong> <span class="off">47% OFF</span><br><s class="preco-antes">R$ 301,70</s></p><p class="economia">Você economiza R$ 141,80</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/5LEdah9Ob7" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -873,8 +888,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👶 Infantil</span></div>
       <h2>Conjunto Bebê Saída Maternidade Menino 7 Peças Completa Recém Nascido Bebê Tricot Luxo</h2>
-      <p class="preco"><strong>R$ 209,90</strong> <span class="off">28% OFF</span><br><s>R$ 291,53</s></p><p class="economia">Você economiza R$ 81,63</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 209,90</strong> <span class="off">28% OFF</span><br><s class="preco-antes">R$ 291,53</s></p><p class="economia">Você economiza R$ 81,63</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/2VuRrRQoUr" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -887,8 +902,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Bola de Futebol de Campo Topper Slick 22 TechFusion</h2>
-      <p class="preco"><strong>R$ 79,03</strong> <span class="off">15% OFF</span><br><s>R$ 92,98</s></p><p class="economia">Você economiza R$ 13,95</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 79,03</strong> <span class="off">15% OFF</span><br><s class="preco-antes">R$ 92,98</s></p><p class="economia">Você economiza R$ 13,95</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/2Lb1f8RRpo" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -901,8 +916,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🛋️ Móveis e Casa</span></div>
       <h2>Cadeira Gamer Ergonômica Reclinável Giratória Ajuste Altura Escritório DG-02 Apoio Pés</h2>
-      <p class="preco"><strong>R$ 449,95</strong> <span class="off">50% OFF</span><br><s>R$ 899,90</s></p><p class="economia">Você economiza R$ 449,95</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 449,95</strong> <span class="off">50% OFF</span><br><s class="preco-antes">R$ 899,90</s></p><p class="economia">Você economiza R$ 449,95</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/AKdJIMiz69" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -915,8 +930,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👕 Roupas e Acessórios</span></div>
       <h2>Óculos de Sol Race Esportivo Feminino Baixa Pace Premium Bike Corrida Running uv400</h2>
-      <p class="preco"><strong>R$ 64,99</strong> <span class="off">57% OFF</span><br><s>R$ 151,14</s></p><p class="economia">Você economiza R$ 86,15</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 64,99</strong> <span class="off">57% OFF</span><br><s class="preco-antes">R$ 151,14</s></p><p class="economia">Você economiza R$ 86,15</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/80FOPY5sKt" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -929,8 +944,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👕 Roupas e Acessórios</span></div>
       <h2>Óculos de Sol Espotivo Premium Edição Limitada Baixa Pace Ciclismo Corrida VerãoTendencia uv400</h2>
-      <p class="preco"><strong>R$ 74,99</strong> <span class="off">63% OFF</span><br><s>R$ 202,68</s></p><p class="economia">Você economiza R$ 127,69</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 74,99</strong> <span class="off">63% OFF</span><br><s class="preco-antes">R$ 202,68</s></p><p class="economia">Você economiza R$ 127,69</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/8fV5Cm3Kyx" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -943,8 +958,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🛋️ Móveis e Casa</span></div>
       <h2>Copo Térmico Personalizado 473ml One Piece Laser Gravação Tampa Abridor</h2>
-      <p class="preco"><strong>R$ 49,89</strong> <span class="off">29% OFF</span><br><s>R$ 70,27</s></p><p class="economia">Você economiza R$ 20,38</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 49,89</strong> <span class="off">29% OFF</span><br><s class="preco-antes">R$ 70,27</s></p><p class="economia">Você economiza R$ 20,38</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/8fV5Yowhpx" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -957,8 +972,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🛋️ Móveis e Casa</span></div>
       <h2>Copo Térmico 473ml GTA VI</h2>
-      <p class="preco"><strong>R$ 49,95</strong> <span class="off">62% OFF</span><br><s>R$ 131,45</s></p><p class="economia">Você economiza R$ 81,50</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 49,95</strong> <span class="off">62% OFF</span><br><s class="preco-antes">R$ 131,45</s></p><p class="economia">Você economiza R$ 81,50</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/A00TCpH9dI" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -971,8 +986,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🛋️ Móveis e Casa</span></div>
       <h2>PARAFUSADEIRA E FURADEIRA A BATERIA PF21B2 21V COM DUAS BATERIAS F02 4979 - FALASCA</h2>
-      <p class="preco"><strong>R$ 116,90</strong> <span class="off">56% OFF</span><br><s>R$ 265,68</s></p><p class="economia">Você economiza R$ 148,78</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 116,90</strong> <span class="off">56% OFF</span><br><s class="preco-antes">R$ 265,68</s></p><p class="economia">Você economiza R$ 148,78</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/6fk1B94JtV" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -985,8 +1000,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🎧 Eletrônicos</span></div>
       <h2>Kit de relógio de versão mais recente 2026 com carregador de carregamento sem fio Bluetooth chamada relógio masculino fe</h2>
-      <p class="preco"><strong>R$ 47,99</strong> <span class="off">73% OFF</span><br><s>R$ 177,74</s></p><p class="economia">Você economiza R$ 129,75</p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      <p class="preco"><strong>R$ 47,99</strong> <span class="off">73% OFF</span><br><s class="preco-antes">R$ 177,74</s></p><p class="economia">Você economiza R$ 129,75</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/7KzhyN1mXZ" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1000,7 +1015,7 @@
       <div class="etiquetas"><span class="loja">Mercado Livre</span><span class="categoria-etiqueta">💄 Beleza</span></div>
       <h2>Eau de Cologne Quasar Vision O Boticário 100ml Vegano</h2>
       <p class="preco"><strong>R$ 132,00</strong></p>
-      <p class="expiracao">⏳ Sai da vitrine em 29 dias</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://meli.achados.me/XevtFm1?g=31y5e6" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1013,8 +1028,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📱 Celulares</span></div>
       <h2>Carregador Portátil Mini Power Bank 10000mAh Com 02 Saídas Tipo-C / Lightning</h2>
-      <p class="preco"><strong>R$ 31,99</strong> <span class="off">45% OFF</span><br><s>R$ 58,16</s></p><p class="economia">Você economiza R$ 26,17</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 31,99</strong> <span class="off">45% OFF</span><br><s class="preco-antes">R$ 58,16</s></p><p class="economia">Você economiza R$ 26,17</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/907vxQvRA3" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1027,8 +1042,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🛋️ Móveis e Casa</span></div>
       <h2>Cascata Cortina 300 Leds 3x3 Metros Amarelo Festa/Casamento/Eventos Quente e Branco</h2>
-      <p class="preco"><strong>R$ 19,71</strong> <span class="off">70% OFF</span><br><s>R$ 65,70</s></p><p class="economia">Você economiza R$ 45,99</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 19,71</strong> <span class="off">70% OFF</span><br><s class="preco-antes">R$ 65,70</s></p><p class="economia">Você economiza R$ 45,99</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/7fcYQXQ2Mc" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1041,8 +1056,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🏠 Eletrodomésticos</span></div>
       <h2>Espremedor Elétrico Laranja Limão Frutas Fazer Sucos Recarregável Usb Cozinha</h2>
-      <p class="preco"><strong>R$ 61,98</strong> <span class="off">56% OFF</span><br><s>R$ 140,86</s></p><p class="economia">Você economiza R$ 78,88</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 61,98</strong> <span class="off">56% OFF</span><br><s class="preco-antes">R$ 140,86</s></p><p class="economia">Você economiza R$ 78,88</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/5VY3n08lG8" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1055,8 +1070,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👕 Roupas e Acessórios</span></div>
       <h2>Mochila Térmica Grande Capacidade Cooler Portátil Piquenique Quente Frio Não colocar gelo ou água</h2>
-      <p class="preco"><strong>R$ 36,95</strong> <span class="off">63% OFF</span><br><s>R$ 99,86</s></p><p class="economia">Você economiza R$ 62,91</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 36,95</strong> <span class="off">63% OFF</span><br><s class="preco-antes">R$ 99,86</s></p><p class="economia">Você economiza R$ 62,91</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/8AYoxtybqu" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1069,8 +1084,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🛋️ Móveis e Casa</span></div>
       <h2>40 Peças / 46 Peças Jogo De Chave Catraca Caixa De Ferramentas para Reparo de Carros / Conjuntos de Chaves</h2>
-      <p class="preco"><strong>R$ 28,99</strong> <span class="off">67% OFF</span><br><s>R$ 87,85</s></p><p class="economia">Você economiza R$ 58,86</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 28,99</strong> <span class="off">67% OFF</span><br><s class="preco-antes">R$ 87,85</s></p><p class="economia">Você economiza R$ 58,86</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/5frTzJ87vD" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1083,8 +1098,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👕 Roupas e Acessórios</span></div>
       <h2>Kit 2 Regata Top/cropped Femenina Canelada Forrada Basic Mod</h2>
-      <p class="preco"><strong>R$ 32,00</strong> <span class="off">36% OFF</span><br><s>R$ 50,00</s></p><p class="economia">Você economiza R$ 18,00</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 32,00</strong> <span class="off">36% OFF</span><br><s class="preco-antes">R$ 50,00</s></p><p class="economia">Você economiza R$ 18,00</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/8poVP52hdy" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1097,8 +1112,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👕 Roupas e Acessórios</span></div>
       <h2>Regata Top/cropped  Femenina Canelada Moda Gringa Gym Lisa</h2>
-      <p class="preco"><strong>R$ 18,90</strong> <span class="off">46% OFF</span><br><s>R$ 35,00</s></p><p class="economia">Você economiza R$ 16,10</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 18,90</strong> <span class="off">46% OFF</span><br><s class="preco-antes">R$ 35,00</s></p><p class="economia">Você economiza R$ 16,10</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/gSng4XnDe" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1111,8 +1126,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Óculos de Sol Retro Sport UV400 Antirreflexo para Pesca, Ciclismo, Caminhada, Corrida e Direção</h2>
-      <p class="preco"><strong>R$ 18,15</strong> <span class="off">44% OFF</span><br><s>R$ 32,41</s></p><p class="economia">Você economiza R$ 14,26</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 18,15</strong> <span class="off">44% OFF</span><br><s class="preco-antes">R$ 32,41</s></p><p class="economia">Você economiza R$ 14,26</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/2BHbSpS5Ap" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1125,8 +1140,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Bola Futebol de Campo Dualt Training PVC Resistente</h2>
-      <p class="preco"><strong>R$ 61,56</strong> <span class="off">32% OFF</span><br><s>R$ 90,53</s></p><p class="economia">Você economiza R$ 28,97</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 61,56</strong> <span class="off">32% OFF</span><br><s class="preco-antes">R$ 90,53</s></p><p class="economia">Você economiza R$ 28,97</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/1gLKruTzBk" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1139,8 +1154,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Óculos De Sol Esportivos Polarizados Masculinos Para Ciclismo , Pesca , Proteção UV , Moda</h2>
-      <p class="preco"><strong>R$ 21,11</strong> <span class="off">33% OFF</span><br><s>R$ 31,51</s></p><p class="economia">Você economiza R$ 10,40</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 21,11</strong> <span class="off">33% OFF</span><br><s class="preco-antes">R$ 31,51</s></p><p class="economia">Você economiza R$ 10,40</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/9ph2hRkt76" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1154,7 +1169,7 @@
       <div class="etiquetas"><span class="loja">Mercado Livre</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Piscina Inflável Redonda 1400 Litros PVC 1.83 x 1.83m Kit Reparo Válvula Drenagem Wiki Maxi Toys</h2>
       <p class="preco"><strong>R$ 189,00</strong></p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://meli.la/2C48w8B" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1167,8 +1182,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">💄 Beleza</span></div>
       <h2>Massageador de Pescoço e Ombros Portátil 3D Com Calor Relaxante Massagem Profunda</h2>
-      <p class="preco"><strong>R$ 103,99</strong> <span class="off">45% OFF</span><br><s>R$ 189,07</s></p><p class="economia">Você economiza R$ 85,08</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 103,99</strong> <span class="off">45% OFF</span><br><s class="preco-antes">R$ 189,07</s></p><p class="economia">Você economiza R$ 85,08</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/AAJt63jcR8" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1181,8 +1196,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👕 Roupas e Acessórios</span></div>
       <h2>Kit calças jeans masculina skinny com elastano original direto da fabrica NF</h2>
-      <p class="preco"><strong>R$ 135,99</strong> <span class="off">41% OFF</span><br><s>R$ 230,49</s></p><p class="economia">Você economiza R$ 94,50</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 135,99</strong> <span class="off">41% OFF</span><br><s class="preco-antes">R$ 230,49</s></p><p class="economia">Você economiza R$ 94,50</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/8KsEoA4bev" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1195,8 +1210,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">🎧 Eletrônicos</span></div>
       <h2>Relógio Inteligente Smartwatch Serie 10 Tela 45mm Com Película Feminino Masculino - Fere Fit</h2>
-      <p class="preco"><strong>R$ 99,99</strong> <span class="off">50% OFF</span><br><s>R$ 199,98</s></p><p class="economia">Você economiza R$ 99,99</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 99,99</strong> <span class="off">50% OFF</span><br><s class="preco-antes">R$ 199,98</s></p><p class="economia">Você economiza R$ 99,99</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/8AYobr5Ezu" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1209,8 +1224,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">💄 Beleza</span></div>
       <h2>Maquina De Barbear e Aparador Pelos Elétrico 3 Em 1</h2>
-      <p class="preco"><strong>R$ 54,95</strong> <span class="off">58% OFF</span><br><s>R$ 130,83</s></p><p class="economia">Você economiza R$ 75,88</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 54,95</strong> <span class="off">58% OFF</span><br><s class="preco-antes">R$ 130,83</s></p><p class="economia">Você economiza R$ 75,88</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/9fNcV8lWS5" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1223,8 +1238,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">💄 Beleza</span></div>
       <h2>Maquina De Cortar Cabelo Kemei 2299 Profissional Aparador De Barba Sem Fio Acabamento Bivolt</h2>
-      <p class="preco"><strong>R$ 79,99</strong> <span class="off">47% OFF</span><br><s>R$ 150,92</s></p><p class="economia">Você economiza R$ 70,93</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 79,99</strong> <span class="off">47% OFF</span><br><s class="preco-antes">R$ 150,92</s></p><p class="economia">Você economiza R$ 70,93</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/1LiUTIVFri" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1237,8 +1252,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Bola de Futebol de Campo Topper Ultra Dupla Colagem Oficial</h2>
-      <p class="preco"><strong>R$ 79,90</strong> <span class="off">31% OFF</span><br><s>R$ 115,80</s></p><p class="economia">Você economiza R$ 35,90</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 79,90</strong> <span class="off">31% OFF</span><br><s class="preco-antes">R$ 115,80</s></p><p class="economia">Você economiza R$ 35,90</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/8VBf0T3yJw" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1251,8 +1266,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Bola de Futsal Topper Ultra Salão Colagem Dupla Oficial</h2>
-      <p class="preco"><strong>R$ 79,90</strong> <span class="off">31% OFF</span><br><s>R$ 115,80</s></p><p class="economia">Você economiza R$ 35,90</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 79,90</strong> <span class="off">31% OFF</span><br><s class="preco-antes">R$ 115,80</s></p><p class="economia">Você economiza R$ 35,90</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/8VBf06vOjB" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1265,8 +1280,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">👕 Roupas e Acessórios</span></div>
       <h2>Pijama Baby Doll Sensual Top Doll Curtinho Sensual Confortável Sem Bojo Completo Oferta Envio 24H</h2>
-      <p class="preco"><strong>R$ 29,99</strong> <span class="off">57% OFF</span><br><s>R$ 69,74</s></p><p class="economia">Você economiza R$ 39,75</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 29,99</strong> <span class="off">57% OFF</span><br><s class="preco-antes">R$ 69,74</s></p><p class="economia">Você economiza R$ 39,75</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/20yBGWSiVm" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1279,8 +1294,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">📱 Celulares</span></div>
       <h2>Inova Bateria Portátil Power Bank 20.000mah/10.000mah Universal carregador 22,5W Com Displaya Visor do nível da bateria</h2>
-      <p class="preco"><strong>R$ 119,90</strong> <span class="off">46% OFF</span><br><s>R$ 222,04</s></p><p class="economia">Você economiza R$ 102,14</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 119,90</strong> <span class="off">46% OFF</span><br><s class="preco-antes">R$ 222,04</s></p><p class="economia">Você economiza R$ 102,14</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/1BP4GzVtCj" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1293,8 +1308,8 @@
     <div class="corpo">
       <div class="etiquetas"><span class="loja">Shopee</span><span class="categoria-etiqueta">⚽ Esporte e Lazer</span></div>
       <h2>Manguito Curto Proteção Braço Vôlei Basquete Futebol Triathlon Corrida Ciclismo Original Kanxa</h2>
-      <p class="preco"><strong>R$ 24,99</strong> <span class="off">37% OFF</span><br><s>R$ 39,67</s></p><p class="economia">Você economiza R$ 14,68</p>
-      <p class="expiracao">⏳ Sai da vitrine em 28 dias</p>
+      <p class="preco"><strong>R$ 24,99</strong> <span class="off">37% OFF</span><br><s class="preco-antes">R$ 39,67</s></p><p class="economia">Você economiza R$ 14,68</p>
+      
       <div class="acoes">
         <button type="button" class="favoritar icone" aria-pressed="false" aria-label="Favoritar / comprar depois" title="Favoritar / comprar depois">🤍</button>
         <a class="botao" href="https://s.shopee.com.br/907vbO24Iz" target="_blank" rel="noopener sponsored">VER OFERTA 🛒</a>
@@ -1318,7 +1333,7 @@
 <footer>
   <p>🔗 Links de afiliado: posso receber comissão pelas compras, sem custo extra para você. Confira o preço final no anúncio — preços e disponibilidade podem mudar.</p>
   <p>⏳ As ofertas ficam 30 dias na vitrine. Favoritou? Ela fica guardada em “❤️ Meus favoritos” mesmo depois de sair da lista geral.</p>
-  <p>Atualizado em 31/12/2026, 16:55:25 · LUCRO EM PROGRESSO 📈</p>
+  <p>Atualizado em 31/12/2026, 17:03:21 · LUCRO EM PROGRESSO 📈</p>
 </footer>
 <button type="button" class="voltar-topo" id="voltar-topo" aria-label="Voltar ao topo">↑</button>
 <nav class="nav-inferior" aria-label="Navegação principal">
@@ -1476,11 +1491,22 @@
       var dias = Math.round((new Date(expira.getFullYear(), expira.getMonth(), expira.getDate()) -
         inicioHoje) / 86400000);
       var aviso = card.querySelector('.expiracao');
-      if (aviso) {
-        aviso.textContent = dias <= 0 ? '⏳ Sai da vitrine hoje'
-          : dias === 1 ? '⏳ Sai da vitrine amanhã'
-          : '⏳ Sai da vitrine em ' + dias + ' dias';
+      // Aviso só na reta final (7 dias ou menos). Se a página gerada
+      // envelheceu e entrou na reta final, cria o aviso na hora.
+      if (dias > 7) {
+        if (aviso) aviso.style.display = 'none';
+        return;
       }
+      if (!aviso) {
+        aviso = document.createElement('p');
+        aviso.className = 'expiracao';
+        var acoes = card.querySelector('.acoes');
+        if (acoes) card.querySelector('.corpo').insertBefore(aviso, acoes);
+      }
+      aviso.style.display = '';
+      aviso.textContent = dias <= 0 ? '⏳ Sai da vitrine hoje'
+        : dias === 1 ? '⏳ Sai da vitrine amanhã'
+        : '⏳ Sai da vitrine em ' + dias + ' dias';
     });
   }
 
@@ -1889,10 +1915,15 @@
   });
 
   var voltarTopo = document.getElementById('voltar-topo');
+  var topoFixo = document.querySelector('.topo-fixo');
+  function aoRolar() {
+    // Rolando: topo compacto (sem a linha de ordenação). No topo: tudo.
+    if (topoFixo) topoFixo.classList.toggle('rolando', window.scrollY > 180);
+    if (voltarTopo) voltarTopo.style.display = window.scrollY > 600 ? 'block' : 'none';
+  }
+  window.addEventListener('scroll', aoRolar, { passive: true });
+  aoRolar();
   if (voltarTopo) {
-    window.addEventListener('scroll', function () {
-      voltarTopo.style.display = window.scrollY > 600 ? 'block' : 'none';
-    });
     voltarTopo.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
